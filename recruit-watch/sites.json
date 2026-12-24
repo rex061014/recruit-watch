@@ -11,7 +11,6 @@
     "id": "cotato-recruit",
     "name": "코테이토 15기",
     "url": "https://recruit.cotato.kr/recruit",
-    "note": "메인 페이지는 자바스크립트로 그려서 비어 있고, /recruit 모집공고 페이지는 글자가 서버에서 내려옴.",
     "appearKeywords": ["15기"],
     "disappearKeywords": [],
     "watchTextChanges": true
@@ -21,9 +20,17 @@
     "name": "SOPT 40기",
     "url": "https://www.sopt.org/recruit",
     "apiUrl": "https://api.sopt.org/v2/homepage/recruit",
-    "note": "sopt.org는 이 공개 API에서 기수와 모집 일정을 받아와 화면에 그림. YB가 신입 모집 일정.",
     "jsonFields": ["generation", "recruitSchedule"],
     "appearKeywords": ["\"generation\":40"],
+    "disappearKeywords": [],
+    "watchTextChanges": true,
+    "minTextLength": 0
+  },
+  {
+    "id": "test",
+    "name": "테스트 동아리 99기",
+    "url": "https://raw.githubusercontent.com/rex061014/recruit-watch/main/recruit-watch/test-page.txt",
+    "appearKeywords": ["99기"],
     "disappearKeywords": [],
     "watchTextChanges": true,
     "minTextLength": 0
