@@ -1,0 +1,15 @@
+{
+  "name": "recruit-watch",
+  "version": "1.0.0",
+  "description": "IT 연합 동아리 모집 공고가 올라오면 알려주는 GitHub Actions 봇",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "check": "node src/check.js",
+    "check:dry": "node src/check.js --dry-run",
+    "test": "node --test"
+  }
+}

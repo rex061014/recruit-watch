@@ -1,0 +1,28 @@
+[
+  {
+    "id": "mashup",
+    "name": "Mash-Up 17기",
+    "url": "https://recruit.mash-up.kr/",
+    "appearKeywords": ["17th", "17기"],
+    "disappearKeywords": [],
+    "watchTextChanges": true
+  },
+  {
+    "id": "cotato",
+    "name": "코테이토 15기",
+    "url": "https://recruit.cotato.kr/",
+    "appearKeywords": ["15기"],
+    "disappearKeywords": [],
+    "watchTextChanges": true
+  },
+  {
+    "id": "sopt",
+    "name": "SOPT 40기",
+    "url": "https://www.sopt.org/",
+    "enabled": false,
+    "note": "sopt.org는 자바스크립트로 내용을 그려서 이 방식으로는 문구를 읽을 수 없음. 홈페이지의 모집 알림 신청을 쓰는 게 확실함.",
+    "appearKeywords": [],
+    "disappearKeywords": ["아직 모집기간이 아니에요"],
+    "watchTextChanges": true
+  }
+]
