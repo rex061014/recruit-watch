@@ -25,14 +25,6 @@
     "disappearKeywords": [],
     "watchTextChanges": true,
     "minTextLength": 0
-  },
-  {
-    "id": "test",
-    "name": "테스트 동아리 99기",
-    "url": "https://raw.githubusercontent.com/rex061014/recruit-watch/main/recruit-watch/test-page.txt",
-    "appearKeywords": ["99기"],
-    "disappearKeywords": [],
-    "watchTextChanges": true,
-    "minTextLength": 0
   }
+
 ]
