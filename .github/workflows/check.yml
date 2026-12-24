@@ -1,1 +1,48 @@
+name: 동아리 모집 공고 확인
 
+on:
+  schedule:
+    # GitHub cron은 UTC 기준. 00:07, 09:07 UTC = 한국 시간 09:07, 18:07
+    - cron: '7 0,9 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: recruit-watch
+  cancel-in-progress: false
+
+defaults:
+  run:
+    working-directory: recruit-watch
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: 테스트
+        run: npm test
+
+      - name: 모집 페이지 확인
+        run: node src/check.js
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: 상태 저장
+        run: |
+          if [ -n "$(git status --porcelain state.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add state.json
+            git commit -m "확인 상태 업데이트"
+            git push
+          fi
