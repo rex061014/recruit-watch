@@ -1,7 +1,7 @@
 // 실행: node src/check.js            → 확인 후 알림을 보내고 state.json을 저장
 //       node src/check.js --dry-run  → 결과만 출력 (알림 X, 저장 X)
 import { readFile, writeFile } from 'node:fs/promises';
-import { detectEvents, extractText, formatMessage, hashText, searchableSource } from './lib.js';
+import { detectEvents, extractText, formatMessage, hashText, jsonPage, searchableSource } from './lib.js';
 
 const ROOT = new URL('../', import.meta.url);
 const STATE_FILE = new URL('state.json', ROOT);
@@ -17,23 +17,26 @@ async function readJson(url, fallback) {
   }
 }
 
-async function fetchPage(url) {
-  const res = await fetch(url, {
+async function fetchPage(site) {
+  const res = await fetch(site.apiUrl ?? site.url, {
     headers: {
       'User-Agent': 'Mozilla/5.0 (compatible; recruit-watch/1.0; +https://github.com)',
       'Accept-Language': 'ko-KR,ko;q=0.9',
+      Accept: site.apiUrl ? 'application/json' : 'text/html',
     },
     signal: AbortSignal.timeout(20_000),
   });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  const html = await res.text();
-  const text = extractText(html);
-  return {
-    source: searchableSource(html),
-    text,
-    hash: hashText(text),
-    checkedAt: new Date().toISOString(),
-  };
+
+  let source, text;
+  if (site.apiUrl) {
+    ({ source, text } = jsonPage(await res.json(), site.jsonFields));
+  } else {
+    const html = await res.text();
+    source = searchableSource(html);
+    text = extractText(html);
+  }
+  return { source, text, hash: hashText(text), checkedAt: new Date().toISOString() };
 }
 
 async function sendDiscord(content) {
@@ -89,7 +92,7 @@ async function main() {
 
     let page;
     try {
-      page = await fetchPage(site.url);
+      page = await fetchPage(site);
     } catch (err) {
       const errors = (prev?.consecutiveErrors ?? 0) + 1;
       console.error(`  페이지를 불러오지 못했어요 (${errors}회 연속): ${err.message}`);

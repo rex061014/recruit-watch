@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { detectEvents, extractText, hashText, searchableSource } from '../src/lib.js';
+import { detectEvents, extractText, hashText, jsonPage, searchableSource } from '../src/lib.js';
 
 function page(html) {
   const text = extractText(html);
@@ -51,6 +51,26 @@ test('글자가 거의 없는 페이지(자바스크립트 앱)는 거짓 "사�
   assert.deepEqual(first.events.map((e) => e.type), ['thin']);
   const second = detectEvents(sopt, first.nextState, page(shell));
   assert.equal(second.events.length, 0);
+});
+
+test('JSON API: 기수가 바뀌고 모집 일정이 새로 잡히면 알린다', () => {
+  const soptApi = {
+    id: 'sopt', name: 'SOPT', url: 'x', apiUrl: 'y', jsonFields: ['generation', 'recruitSchedule'],
+    appearKeywords: ['"generation":40'], disappearKeywords: [], watchTextChanges: true, minTextLength: 0,
+  };
+  const toPage = (data) => {
+    const { source, text } = jsonPage(data, soptApi.jsonFields);
+    return { source, text, hash: hashText(text), checkedAt: 'now' };
+  };
+  const old = { generation: 39, name: '무시됨', recruitSchedule: [{ type: 'YB', schedule: { applicationStartTime: '2026-08-29T10:00' } }] };
+  const first = detectEvents(soptApi, undefined, toPage(old));
+  assert.equal(first.events.length, 0);
+  const sameExceptIgnored = detectEvents(soptApi, first.nextState, toPage({ ...old, name: '바뀐 이름' }));
+  assert.equal(sameExceptIgnored.events.length, 0);
+  const next = { generation: 40, recruitSchedule: [{ type: 'YB', schedule: { applicationStartTime: '2027-03-01T10:00' } }] };
+  const second = detectEvents(soptApi, first.nextState, toPage(next));
+  assert.deepEqual(second.events.map((e) => e.type), ['keyword', 'changed']);
+  assert.ok(second.events[1].preview.some((line) => line.includes('2027-03-01')));
 });
 
 test('내용이 바뀌면 새로 생긴 줄을 미리보기로 붙인다', () => {

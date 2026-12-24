@@ -8,9 +8,10 @@
     "watchTextChanges": true
   },
   {
-    "id": "cotato",
+    "id": "cotato-recruit",
     "name": "코테이토 15기",
-    "url": "https://recruit.cotato.kr/",
+    "url": "https://recruit.cotato.kr/recruit",
+    "note": "메인 페이지는 자바스크립트로 그려서 비어 있고, /recruit 모집공고 페이지는 글자가 서버에서 내려옴.",
     "appearKeywords": ["15기"],
     "disappearKeywords": [],
     "watchTextChanges": true
@@ -18,11 +19,13 @@
   {
     "id": "sopt",
     "name": "SOPT 40기",
-    "url": "https://www.sopt.org/",
-    "enabled": false,
-    "note": "sopt.org는 자바스크립트로 내용을 그려서 이 방식으로는 문구를 읽을 수 없음. 홈페이지의 모집 알림 신청을 쓰는 게 확실함.",
-    "appearKeywords": [],
-    "disappearKeywords": ["아직 모집기간이 아니에요"],
-    "watchTextChanges": true
+    "url": "https://www.sopt.org/recruit",
+    "apiUrl": "https://api.sopt.org/v2/homepage/recruit",
+    "note": "sopt.org는 이 공개 API에서 기수와 모집 일정을 받아와 화면에 그림. YB가 신입 모집 일정.",
+    "jsonFields": ["generation", "recruitSchedule"],
+    "appearKeywords": ["\"generation\":40"],
+    "disappearKeywords": [],
+    "watchTextChanges": true,
+    "minTextLength": 0
   }
 ]

@@ -40,6 +40,18 @@ export function searchableSource(html) {
   );
 }
 
+// 페이지 대신 JSON API를 볼 때: 필요한 필드만 골라서
+// source(키워드 검색용, 한 줄)와 text(줄 단위 비교용)를 만든다.
+export function jsonPage(data, fields) {
+  const picked = fields?.length
+    ? Object.fromEntries(fields.map((f) => [f, data?.[f] ?? null]))
+    : data;
+  return {
+    source: JSON.stringify(picked),
+    text: JSON.stringify(picked, null, 2),
+  };
+}
+
 export function findKeywords(source, keywords) {
   return keywords.filter((kw) => source.includes(kw));
 }
